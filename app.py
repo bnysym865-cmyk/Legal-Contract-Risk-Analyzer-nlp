@@ -55,7 +55,10 @@ from legal_contract_risk_analyzer.pdf_report import (  # noqa: E402
 
 MODEL_PATH = PROJECT_ROOT / "models" / "saved" / "tfidf_v2_logistic_regression.joblib"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_API_KEY = st.secrets.get(
+    "GEMINI_API_KEY",
+    os.getenv("GEMINI_API_KEY")
+)
 gemini_client = (
     genai.Client(
         api_key=GEMINI_API_KEY,
