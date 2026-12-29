@@ -201,24 +201,30 @@ ARABIC_CATEGORY_LABELS = {
 
 
 def _font_paths() -> tuple[Path, Path]:
-    windows = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+    project_root = Path(__file__).resolve().parents[2]
+    local_fonts = project_root / "assets" / "fonts"
+
     candidates = [
-        (windows / "arial.ttf", windows / "arialbd.ttf"),
-        (windows / "tahoma.ttf", windows / "tahomabd.ttf"),
-        (Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-         Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")),
-        (Path("/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf"),
-         Path("/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf")),
-        (Path("/System/Library/Fonts/Supplemental/Arial.ttf"),
-         Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf")),
+        (
+            local_fonts / "NotoNaskhArabic-Regular.ttf",
+            local_fonts / "NotoNaskhArabic-Bold.ttf",
+        ),
+        (
+            Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts" / "arial.ttf",
+            Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts" / "arialbd.ttf",
+        ),
     ]
+
     for regular, bold in candidates:
         if regular.is_file() and bold.is_file():
             return regular, bold
+
     raise RuntimeError(
-        "No suitable TrueType font was found. Install an Arabic-capable font such as "
-        "Arial, Tahoma, DejaVu Sans, or Noto Sans Arabic."
+        "No suitable Arabic TrueType font was found. "
+        "Check that NotoNaskhArabic-Regular.ttf and "
+        "NotoNaskhArabic-Bold.ttf exist in assets/fonts."
     )
+
 
 
 def _json_value(value: Any, fallback: Any) -> Any:
